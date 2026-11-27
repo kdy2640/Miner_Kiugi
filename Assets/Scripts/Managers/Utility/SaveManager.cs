@@ -93,6 +93,7 @@ public class SaveManager : MonoBehaviour
 
     public void ResetSave()
     {
+        GameManager.Instance.Upgrade.ResetUpgradeSaveData();
         GameManager.Instance.StockManager.ResetStockSaveData();
         DeleteSave();
         loadedSuccessfully = true;
@@ -107,12 +108,14 @@ public class SaveManager : MonoBehaviour
     {
         return new GameSaveData
         {
-            stock = GameManager.Instance.StockManager.CreateStockSaveData()
+            stock = GameManager.Instance.StockManager.CreateStockSaveData(),
+            upgrades = GameManager.Instance.Upgrade.CreateUpgradeSaveData()
         };
     }
 
     private void ApplySaveData(GameSaveData saveData)
     {
+        GameManager.Instance.Upgrade.LoadUpgradeSaveData(saveData.upgrades);
         GameManager.Instance.StockManager.LoadStockSaveData(saveData.stock);
     }
 }

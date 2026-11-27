@@ -139,4 +139,44 @@ public sealed class UpgradeManager : MonoBehaviour
     {
         onUpgradeChanged -= callback;
     }
+
+    public List<UpgradeSaveData> CreateUpgradeSaveData()
+    {
+        List<UpgradeSaveData> saveData = new();
+        foreach (UpgradeState state in upgradeStates)
+            saveData.Add(new UpgradeSaveData(state.data.Id, state.level));
+        return saveData;
+    }
+
+    public void LoadUpgradeSaveData(List<UpgradeSaveData> saveData)
+    {
+        upgradeStates.Clear();
+        upgradeStateMap.Clear();
+        if (saveData != null)
+        {
+            foreach (UpgradeSaveData savedState in saveData)
+            {
+                if (savedState == null || string.IsNullOrEmpty(savedState.id))
+                    continue;
+
+                UpgradeDataSO data = UpgradeDataLoader.GetData(savedState.id);
+                if (data == null)
+                    continue;
+
+                UpgradeState state = GetState(data);
+                state.level = Mathf.Clamp(savedState.level, 0, data.MaxLevel);
+            }
+        }
+
+        RefreshRuntimeData();
+        onUpgradeChanged?.Invoke();
+    }
+
+    public void ResetUpgradeSaveData()
+    {
+        upgradeStates.Clear();
+        upgradeStateMap.Clear();
+        RefreshRuntimeData();
+        onUpgradeChanged?.Invoke();
+    }
 }
