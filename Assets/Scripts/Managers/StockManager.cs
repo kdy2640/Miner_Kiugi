@@ -81,6 +81,24 @@ public class StockManager : MonoBehaviour
         NotifyStockDataChanged();
     }
 
+    public bool CanConsumeCost(int currencyPrice, int diamondPrice)
+    {
+        return CanConsumeCurrency(currencyPrice) && CanConsumeDiamond(diamondPrice);
+    }
+
+    public bool TryConsumeCost(int currencyPrice, int diamondPrice)
+    {
+        if (!CanConsumeCost(currencyPrice, diamondPrice))
+            return false;
+
+        stockData.currency -= currencyPrice;
+        stockData.diamond -= diamondPrice;
+        if (currencyPrice != 0 || diamondPrice != 0)
+            NotifyStockDataChanged();
+
+        return true;
+    }
+
     public StockSaveData CreateStockSaveData()
     {
         return new StockSaveData
