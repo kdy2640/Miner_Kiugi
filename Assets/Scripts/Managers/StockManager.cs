@@ -81,6 +81,33 @@ public class StockManager : MonoBehaviour
         NotifyStockDataChanged();
     }
 
+    public StockSaveData CreateStockSaveData()
+    {
+        return new StockSaveData
+        {
+            currency = stockData.currency,
+            diamond = stockData.diamond
+        };
+    }
+
+    public void LoadStockSaveData(StockSaveData saveData)
+    {
+        stockData = new StockData();
+        if (saveData != null)
+        {
+            stockData.currency = Mathf.Max(0, saveData.currency);
+            stockData.diamond = Mathf.Max(0, saveData.diamond);
+        }
+
+        NotifyStockDataChanged();
+    }
+
+    public void ResetStockSaveData()
+    {
+        stockData = new StockData();
+        NotifyStockDataChanged();
+    }
+
     public void SubscribeStockDataChange(Action callback)
     {
         onStockDataChanged += callback;
