@@ -6,6 +6,7 @@ public sealed class PlayerActor : MonoBehaviour
 {
     private PlayerMover mover;
     private PlayerAttacker attacker;
+    private bool stageActive = true;
 
     private void Awake()
     {
@@ -15,6 +16,9 @@ public sealed class PlayerActor : MonoBehaviour
 
     private void Update()
     {
+        if (!stageActive)
+            return;
+
         mover.FindTarget();
         attacker.Tick(mover.Target, transform.position, Time.time);
         mover.Tick(attacker.IsAttacking, Time.deltaTime);
@@ -24,5 +28,12 @@ public sealed class PlayerActor : MonoBehaviour
     {
         attacker.CancelAttacks();
         transform.position = position;
+    }
+
+    public void SetStageActive(bool active)
+    {
+        stageActive = active;
+        if (!active)
+            attacker.CancelAttacks();
     }
 }

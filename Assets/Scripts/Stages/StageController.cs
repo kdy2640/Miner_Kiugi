@@ -9,6 +9,7 @@ public sealed class StageController : MonoBehaviour
     [SerializeField] private PlayerActor player;
     [SerializeField] private Transform playerStartPoint;
     [SerializeField] private CameraController cameraController;
+    [SerializeField] private StageTransitionPresenter transition;
     [SerializeField, Min(1)] private int baseHP = 10;
     [SerializeField, Min(1)] private int baseCount = 10;
     [SerializeField, Min(1)] private int columnCount = 5;
@@ -18,6 +19,8 @@ public sealed class StageController : MonoBehaviour
     private int totalBlockCount;
     private float stageEndTime;
     private bool isRunning;
+    private bool isTransitioning;
+    private int? pendingStage;
     private UI_ProgressionBar[] progressionBars;
 
     private void Awake()
@@ -39,6 +42,37 @@ public sealed class StageController : MonoBehaviour
 
     public void StartStage(int stage)
     {
+        pendingStage = stage;
+        GameManager.Instance.PlayerData.lastStage = stage;
+        if (isTransitioning)
+            return;
+
+        isTransitioning = true;
+        isRunning = false;
+        player.SetStageActive(false);
+        StartCoroutine(TransitionRoutine());
+    }
+
+    private IEnumerator TransitionRoutine()
+    {
+        while (pendingStage.HasValue)
+        {
+            yield return transition.Cover();
+            int stage = pendingStage.Value;
+            pendingStage = null;
+            CreateStage(stage);
+            yield return transition.Reveal();
+        }
+
+        stageEndTime = Time.time + 30f;
+        isRunning = true;
+        isTransitioning = false;
+        player.SetStageActive(true);
+        RefreshProgressionBar();
+    }
+
+    private void CreateStage(int stage)
+    {
         EndStage();
         player.ResetForStage(playerStartPoint.position);
         cameraController.SnapToPlayer();
@@ -59,9 +93,6 @@ public sealed class StageController : MonoBehaviour
         }
 
         totalBlockCount = count;
-        stageEndTime = Time.time + 30f;
-        isRunning = true;
-        RefreshProgressionBar();
     }
 
     public void OnAllBlocksReturned()
