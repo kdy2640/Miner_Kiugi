@@ -18,6 +18,7 @@ public class StockManager : MonoBehaviour
         }
 
         int addedCurrency = (int)Math.Min((long)stockData.currency + amount, int.MaxValue);
+        GameManager.Instance.PlayerData.earnedCurrency += amount;
         SetCurrency(addedCurrency);
     }
 

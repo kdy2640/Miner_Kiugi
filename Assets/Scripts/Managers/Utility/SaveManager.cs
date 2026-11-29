@@ -98,17 +98,28 @@ public class SaveManager : MonoBehaviour
     {
         GameManager.Instance.PlayerData.lastStage = 1;
         GameManager.Instance.PlayerData.rebirthCount = 0;
+        GameManager.Instance.PlayerData.earnedCurrency = 0;
         GameManager.Instance.Upgrade.ResetUpgradeSaveData();
         GameManager.Instance.StockManager.ResetStockSaveData();
         DeleteSave();
         loadedSuccessfully = true;
     }
 
-    public void ResetForRebirth()
+    public bool ResetForRebirth()
     {
-        GameManager.Instance.PlayerData.lastStage = 1;
-        GameManager.Instance.PlayerData.rebirthCount++;
+        PlayerSaveData player = GameManager.Instance.PlayerData;
+        if (player.lastStage < 3)
+            return false;
+
+        int reward = (int)System.Math.Min(player.earnedCurrency / 1000, int.MaxValue);
+        player.lastStage = 1;
+        player.rebirthCount++;
+        player.earnedCurrency = 0;
         GameManager.Instance.Upgrade.ResetForRebirth();
+        StockManager stock = GameManager.Instance.StockManager;
+        stock.TryConsumeCurrency(stock.StockData.Currency);
+        stock.AddDiamond(reward);
+        return true;
     }
 
     public bool HasSave()
@@ -123,7 +134,8 @@ public class SaveManager : MonoBehaviour
             player = new PlayerSaveData
             {
                 lastStage = GameManager.Instance.PlayerData.lastStage,
-                rebirthCount = GameManager.Instance.PlayerData.rebirthCount
+                rebirthCount = GameManager.Instance.PlayerData.rebirthCount,
+                earnedCurrency = GameManager.Instance.PlayerData.earnedCurrency
             },
             stock = GameManager.Instance.StockManager.CreateStockSaveData(),
             upgrades = GameManager.Instance.Upgrade.CreateUpgradeSaveData()
@@ -136,6 +148,7 @@ public class SaveManager : MonoBehaviour
         PlayerSaveData player = saveData.player ?? new PlayerSaveData();
         GameManager.Instance.PlayerData.lastStage = Mathf.Max(1, player.lastStage);
         GameManager.Instance.PlayerData.rebirthCount = player.rebirthCount;
+        GameManager.Instance.PlayerData.earnedCurrency = player.earnedCurrency;
         GameManager.Instance.Upgrade.LoadUpgradeSaveData(saveData.upgrades);
         GameManager.Instance.StockManager.LoadStockSaveData(saveData.stock);
     }

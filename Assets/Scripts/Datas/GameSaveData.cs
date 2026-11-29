@@ -14,6 +14,7 @@ public class PlayerSaveData
 {
     public int lastStage = 1;
     public int rebirthCount;
+    public long earnedCurrency;
 }
 
 [Serializable]
