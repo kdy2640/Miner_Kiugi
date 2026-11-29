@@ -34,6 +34,17 @@ public sealed class BlockSpawner : MonoBehaviour
         spawnedBlocks.Clear();
     }
 
+    public int GetAliveCount()
+    {
+        int count = 0;
+        foreach (BlockActor block in spawnedBlocks)
+        {
+            if (block.CurrentHp > 0f)
+                count++;
+        }
+        return count;
+    }
+
     private void OnBlockReturned(Poolable poolable)
     {
         BlockActor block = (BlockActor)poolable;

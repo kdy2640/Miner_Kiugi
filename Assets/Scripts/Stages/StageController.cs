@@ -15,7 +15,10 @@ public sealed class StageController : MonoBehaviour
     [SerializeField] private Vector2 cellSpacing = Vector2.one;
 
     private int currentStage;
+    private int totalBlockCount;
+    private float stageEndTime;
     private bool isRunning;
+    private UI_ProgressionBar[] progressionBars;
 
     private void Awake()
     {
@@ -24,8 +27,14 @@ public sealed class StageController : MonoBehaviour
 
     private IEnumerator Start()
     {
+        progressionBars = FindObjectsByType<UI_ProgressionBar>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         yield return new WaitUntil(() => GameManager.Instance.Utility.Save.IsLoaded);
         StartStage(GameManager.Instance.PlayerData.lastStage);
+    }
+
+    private void Update()
+    {
+        RefreshProgressionBar();
     }
 
     public void StartStage(int stage)
@@ -49,15 +58,44 @@ public sealed class StageController : MonoBehaviour
             spawner.Spawn(position, hp);
         }
 
+        totalBlockCount = count;
+        stageEndTime = Time.time + 30f;
         isRunning = true;
+        RefreshProgressionBar();
     }
 
     public void OnAllBlocksReturned()
     {
+        RefreshProgressionBar();
+    }
+
+    private void RefreshProgressionBar()
+    {
         if (!isRunning)
             return;
 
-        StartStage(currentStage + 1);
+        float remainingTime = Mathf.Max(0f, stageEndTime - Time.time);
+        int aliveCount = spawner.GetAliveCount();
+        if (remainingTime <= 0f)
+        {
+            StartStage(currentStage);
+            return;
+        }
+        if (aliveCount == 0)
+        {
+            StartStage(currentStage + 1);
+            return;
+        }
+
+        foreach (UI_ProgressionBar bar in progressionBars)
+        {
+            if (!bar.isActiveAndEnabled)
+                continue;
+
+            bar.SetRemainingTime(Mathf.CeilToInt(remainingTime));
+            bar.SetStage(currentStage);
+            bar.SetProgress(aliveCount, totalBlockCount);
+        }
     }
 
     public void EndStage()
