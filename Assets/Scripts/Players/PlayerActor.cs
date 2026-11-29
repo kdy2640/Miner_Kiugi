@@ -1,0 +1,22 @@
+using UnityEngine;
+
+[DisallowMultipleComponent]
+[RequireComponent(typeof(PlayerMover), typeof(PlayerAttacker))]
+public sealed class PlayerActor : MonoBehaviour
+{
+    private PlayerMover mover;
+    private PlayerAttacker attacker;
+
+    private void Awake()
+    {
+        mover = GetComponent<PlayerMover>();
+        attacker = GetComponent<PlayerAttacker>();
+    }
+
+    private void Update()
+    {
+        mover.FindTarget();
+        attacker.Tick(mover.Target, transform.position, Time.time);
+        mover.Tick(attacker.IsAttacking, Time.deltaTime);
+    }
+}
