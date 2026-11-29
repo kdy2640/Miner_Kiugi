@@ -7,12 +7,14 @@ public sealed class PlayerAttacker : MonoBehaviour
 {
     [SerializeReference] private List<WeaponModule> weaponModules = new();
     private WeaponAttackPresenter presenter;
+    private SkillResolver skills;
 
     public bool IsAttacking { get; private set; }
 
     private void Awake()
     {
         presenter = GetComponent<WeaponAttackPresenter>();
+        skills = FindFirstObjectByType<SkillResolver>();
     }
 
     public void Tick(BlockActor target, Vector3 playerPosition, float currentTime)
@@ -36,12 +38,12 @@ public sealed class PlayerAttacker : MonoBehaviour
                 continue;
 
             IsAttacking = true;
-            float interval = stat.AttackInterval;
+            float interval = stat.AttackInterval / skills.AttackSpeedMultiplier;
             if (currentTime - module.LastResolveTime < interval)
                 continue;
 
             module.LastResolveTime = currentTime;
-            float damage = stat.AttackDamage;
+            float damage = stat.AttackDamage * skills.DamageMultiplier;
             StartCoroutine(module.Resolve(target.gameObject, playerPosition, attackDirection, presenter, damage));
         }
     }
