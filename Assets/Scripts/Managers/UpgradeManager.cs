@@ -34,7 +34,7 @@ public sealed class UpgradeManager : MonoBehaviour
 
     public UpgradeState GetState(UpgradeDataSO data)
     {
-        if (!IsSupportedData(data) || string.IsNullOrEmpty(data.Id))
+        if (data == null || string.IsNullOrEmpty(data.Id))
             return null;
 
         if (upgradeStateMap.TryGetValue(data.Id, out UpgradeState state))
@@ -68,7 +68,7 @@ public sealed class UpgradeManager : MonoBehaviour
 
     public UpgradeAvailability GetUpgradeAvailability(UpgradeDataSO data)
     {
-        if (!IsSupportedData(data) || string.IsNullOrEmpty(data.Id))
+        if (data == null || string.IsNullOrEmpty(data.Id))
             return UpgradeAvailability.InvalidData;
 
         int level = 0;
@@ -118,11 +118,6 @@ public sealed class UpgradeManager : MonoBehaviour
         GameManager.Instance.Utility.Audio.PlaySFX(SFXType.Hub_Upgrade);
         onUpgradeChanged?.Invoke();
         return true;
-    }
-
-    private static bool IsSupportedData(UpgradeDataSO data)
-    {
-        return data is DrillUpgradeDataSO || data is LightningUpgradeDataSO || data is MissileUpgradeDataSO;
     }
 
     private void RefreshRuntimeData()
