@@ -147,6 +147,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
   m_Asset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_ActionId: 15cef263-9014-4fd5-94d9-4e4a6234a6ef
+--- !u!4 &306300903 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7646542989222011472, guid: 77214b6e9710bf3439a56a192bf96c4e, type: 3}
+  m_PrefabInstance: {fileID: 6739530283587669512}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &349344053
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187,6 +192,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -312,6 +318,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3b8821a8412ea149b0459af1edcfdf6, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::CameraController
+  player: {fileID: 306300903}
+  followSpeed: 8
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
