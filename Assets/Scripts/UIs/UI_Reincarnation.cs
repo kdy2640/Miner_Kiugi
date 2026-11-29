@@ -38,6 +38,7 @@ public sealed class UI_Reincarnation : UI_Base
         if (!save.ResetForRebirth())
             return;
 
+        Owner.RequestStateChange(CanvasController.CanvasState.Main);
         stage.StartStage(1);
         save.SaveGame();
         Refresh();

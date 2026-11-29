@@ -29,10 +29,16 @@ public sealed class UI_Setting : UI_Base
         GetUI<Slider>((int)Sliders.BGMVolumeSlider).onValueChanged.AddListener(
             value => GameManager.Instance.Utility.Audio.SetBGMVolume(value));
 
-        GetButton((int)Buttons.ResetSaveButton).onClick.AddListener(
-            () => GameManager.Instance.Utility.Save.ResetSave());
+        GetButton((int)Buttons.ResetSaveButton).onClick.AddListener(OnClickResetSave);
         GetButton((int)Buttons.ExitGameButton).onClick.AddListener(
             () => Application.Quit());
+    }
+
+    private void OnClickResetSave()
+    {
+        GameManager.Instance.Utility.Save.ResetSave();
+        Owner.RequestStateChange(CanvasController.CanvasState.Main);
+        FindFirstObjectByType<StageController>().StartStage(1);
     }
 
     protected override IEnumerator OnShow()
