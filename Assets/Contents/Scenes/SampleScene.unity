@@ -429,6 +429,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerActor
       objectReference: {fileID: 0}
+    - target: {fileID: 6567774500608994889, guid: 77214b6e9710bf3439a56a192bf96c4e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 6567774500608994889, guid: 77214b6e9710bf3439a56a192bf96c4e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.45
+      objectReference: {fileID: 0}
     - target: {fileID: 7646542989222011472, guid: 77214b6e9710bf3439a56a192bf96c4e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
