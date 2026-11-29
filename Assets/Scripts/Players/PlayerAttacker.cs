@@ -2,11 +2,18 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [DisallowMultipleComponent]
+[RequireComponent(typeof(WeaponAttackPresenter))]
 public sealed class PlayerAttacker : MonoBehaviour
 {
     [SerializeReference] private List<WeaponModule> weaponModules = new();
+    private WeaponAttackPresenter presenter;
 
     public bool IsAttacking { get; private set; }
+
+    private void Awake()
+    {
+        presenter = GetComponent<WeaponAttackPresenter>();
+    }
 
     public void Tick(BlockActor target, Vector3 playerPosition, float currentTime)
     {
@@ -29,17 +36,25 @@ public sealed class PlayerAttacker : MonoBehaviour
                 continue;
 
             IsAttacking = true;
-            if (currentTime - module.LastResolveTime < stat.AttackInterval)
+            float interval = stat.AttackInterval;
+            if (currentTime - module.LastResolveTime < interval)
                 continue;
 
-            module.Resolve(target.gameObject, playerPosition, attackDirection);
             module.LastResolveTime = currentTime;
-
-            if (!target.gameObject.activeInHierarchy || target.CurrentHp <= 0f)
-            {
-                IsAttacking = false;
-                break;
-            }
+            float damage = stat.AttackDamage;
+            StartCoroutine(module.Resolve(target.gameObject, playerPosition, attackDirection, presenter, damage));
         }
+    }
+
+    private void OnDisable()
+    {
+        CancelAttacks();
+    }
+
+    public void CancelAttacks()
+    {
+        StopAllCoroutines();
+        presenter.ClearEffects();
+        IsAttacking = false;
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,12 +10,17 @@ public sealed class LightningWeaponModule : WeaponModule
 
     public override WeaponStat Stat => GameManager.Instance.Upgrade.RuntimeStat.Lightning;
 
-    public override void Resolve(GameObject targetBlock, Vector3 playerPosition, Vector3 attackDirection)
+    public override IEnumerator Resolve(GameObject targetBlock, Vector3 playerPosition,
+        Vector3 attackDirection, WeaponAttackPresenter presenter, float damage)
     {
         LightningStat stat = (LightningStat)Stat;
         BlockActor firstBlock = targetBlock.GetComponent<BlockActor>();
         HashSet<BlockActor> hitBlocks = new() { firstBlock };
-        firstBlock.TakeDamage(stat.AttackDamage);
+        List<(BlockActor block, int version)> targets = new() { (firstBlock, firstBlock.SpawnVersion) };
+        List<(Vector3 start, Vector3 end)> segments = new()
+        {
+            (playerPosition, firstBlock.transform.position)
+        };
 
         Queue<(BlockActor source, Vector3 direction, int remainingBranches)> branches = new();
         branches.Enqueue((firstBlock, attackDirection, stat.BranchCount));
@@ -59,15 +65,27 @@ public sealed class LightningWeaponModule : WeaponModule
                     if (nextBlock == null)
                         break;
 
-                    position = nextBlock.transform.position;
+                    Vector3 nextPosition = nextBlock.transform.position;
+                    segments.Add((position, nextPosition));
+                    position = nextPosition;
                     currentBlock = nextBlock;
                     if (hitBlocks.Add(nextBlock))
-                        nextBlock.TakeDamage(stat.AttackDamage);
+                        targets.Add((nextBlock, nextBlock.SpawnVersion));
                 }
 
                 if (steps == 2)
                     branches.Enqueue((currentBlock, direction, branch.remainingBranches - 1));
             }
+        }
+
+        yield return presenter.PlayLightning(segments);
+
+        foreach (var target in targets)
+        {
+            BlockActor block = target.block;
+            if (block != null && block.gameObject.activeInHierarchy
+                && block.SpawnVersion == target.version && block.CurrentHp > 0f)
+                block.TakeDamage(damage);
         }
     }
 }

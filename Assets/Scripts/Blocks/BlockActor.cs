@@ -11,6 +11,7 @@ public sealed class BlockActor : Poolable
     private bool isDying;
 
     public float CurrentHp => hpHandler.CurrentHp;
+    public int SpawnVersion { get; private set; }
 
     public override void Initialize(PoolArgs args)
     {
@@ -27,6 +28,7 @@ public sealed class BlockActor : Poolable
 
     public void Init(float maxHp)
     {
+        SpawnVersion++;
         isDying = false;
         hpHandler.UnSubscribeDying(OnDied);
         hpHandler.SubscribeDying(OnDied);
