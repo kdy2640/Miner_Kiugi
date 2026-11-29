@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6131593235061252887
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7646542989222011472}
+  - component: {fileID: 284860813606979348}
+  - component: {fileID: 1203455870226841240}
+  - component: {fileID: 8995479827155432471}
+  m_Layer: 0
+  m_Name: PlayerActor
+  m_TagString: Player
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7646542989222011472
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6131593235061252887}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &284860813606979348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6131593235061252887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3042f5a4fcb42354b8cba7df47927ad0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMover
+  moveSpeed: 3
+  searchRadius: 10
+  minimumDistance: 0.5
+--- !u!114 &1203455870226841240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6131593235061252887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dfe772b95f1c8a4b89394307dadcb18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttacker
+  weaponModules:
+  - rid: 5574552097564917936
+  - rid: 5574552097564917937
+  - rid: 5574552097564917938
+  references:
+    version: 2
+    RefIds:
+    - rid: 5574552097564917936
+      type: {class: DrillWeaponModule, ns: , asm: Assembly-CSharp}
+      data:
+        generalUpgrade: {fileID: 11400000, guid: b8308dfc08d26ec4da2353fe7d58625b, type: 2}
+    - rid: 5574552097564917937
+      type: {class: LightningWeaponModule, ns: , asm: Assembly-CSharp}
+      data:
+        generalUpgrade: {fileID: 11400000, guid: 3abaad8108d73d34291d4486f6035a38, type: 2}
+        branchAngle: 45
+    - rid: 5574552097564917938
+      type: {class: MissileWeaponModule, ns: , asm: Assembly-CSharp}
+      data:
+        generalUpgrade: {fileID: 11400000, guid: 9c26f94ecde4760459b8b54e99d19981, type: 2}
+--- !u!114 &8995479827155432471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6131593235061252887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11f28a5638a8b7647ad04e7af41ecd12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerActor
