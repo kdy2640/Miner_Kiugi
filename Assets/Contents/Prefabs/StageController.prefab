@@ -11,8 +11,9 @@ GameObject:
   - component: {fileID: 6142040681590654946}
   - component: {fileID: 6460824934600588876}
   - component: {fileID: 4332332700506981205}
+  - component: {fileID: 6360377091790210534}
   m_Layer: 0
-  m_Name: BlockSpawner
+  m_Name: StageController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -59,3 +60,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockSpawner
   pooler: {fileID: 6460824934600588876}
+--- !u!114 &6360377091790210534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5933111688078059266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84204504b43f79e42a67bbbde86d039f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StageController
+  spawner: {fileID: 4332332700506981205}
+  baseHP: 10
+  baseCount: 10
+  columnCount: 5
+  cellSpacing: {x: 1, y: 1}

@@ -1,0 +1,61 @@
+using UnityEngine;
+
+[DisallowMultipleComponent]
+[RequireComponent(typeof(BlockSpawner))]
+public sealed class StageController : MonoBehaviour
+{
+    [SerializeField] private BlockSpawner spawner;
+    [SerializeField, Min(1)] private int baseHP = 10;
+    [SerializeField, Min(1)] private int baseCount = 10;
+    [SerializeField, Min(1)] private int columnCount = 5;
+    [SerializeField] private Vector2 cellSpacing = Vector2.one;
+
+    private int currentStage;
+    private bool isRunning;
+
+    private void Awake()
+    {
+        spawner.Init(this);
+    }
+
+
+    private void Start()
+    {
+        StartStage(1);
+    }
+
+    public void StartStage(int stage)
+    {
+        EndStage();
+        currentStage = stage;
+
+        int hp = Mathf.CeilToInt(baseHP + stage / 5f);
+        int count = Mathf.CeilToInt((baseCount + stage) * 1.2f);
+
+        for (int i = 0; i < count; i++)
+        {
+            int column = i % columnCount;
+            int row = i / columnCount;
+            Vector3 position = transform.TransformPoint(
+                new Vector3(column * cellSpacing.x, -row * cellSpacing.y, 0f));
+
+            spawner.Spawn(position, hp);
+        }
+
+        isRunning = true;
+    }
+
+    public void OnAllBlocksReturned()
+    {
+        if (!isRunning)
+            return;
+
+        StartStage(currentStage + 1);
+    }
+
+    public void EndStage()
+    {
+        isRunning = false;
+        spawner.Clear();
+    }
+}

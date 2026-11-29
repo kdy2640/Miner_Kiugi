@@ -7,7 +7,13 @@ public sealed class BlockSpawner : MonoBehaviour
 {
     [SerializeField] private BlockPooler pooler;
 
+    private StageController stageController;
     private readonly List<BlockActor> spawnedBlocks = new();
+
+    public void Init(StageController controller)
+    {
+        stageController = controller;
+    }
 
     public BlockActor Spawn(Vector3 position, float maxHp)
     {
@@ -19,8 +25,13 @@ public sealed class BlockSpawner : MonoBehaviour
 
     public void Clear()
     {
-        while (spawnedBlocks.Count > 0)
-            spawnedBlocks[spawnedBlocks.Count - 1].RequestReturn();
+        foreach (BlockActor block in spawnedBlocks)
+        {
+            block.UnsubscribeReturnListener(OnBlockReturned);
+            block.RequestReturn();
+        }
+
+        spawnedBlocks.Clear();
     }
 
     private void OnBlockReturned(Poolable poolable)
@@ -28,5 +39,8 @@ public sealed class BlockSpawner : MonoBehaviour
         BlockActor block = (BlockActor)poolable;
         block.UnsubscribeReturnListener(OnBlockReturned);
         spawnedBlocks.Remove(block);
+
+        if (spawnedBlocks.Count == 0)
+            stageController.OnAllBlocksReturned();
     }
 }
