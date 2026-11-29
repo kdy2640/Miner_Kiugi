@@ -15,6 +15,31 @@ public sealed class StatCalculator
 
             switch (state.data)
             {
+                case WeaponUpgradeDataSO weaponData:
+                {
+                    WeaponStat weaponStat = weaponData.WeaponType switch
+                    {
+                        WeaponType.Drill => calculatedStat.Drill,
+                        WeaponType.Lightning => calculatedStat.Lightning,
+                        WeaponType.Missile => calculatedStat.Missile,
+                        _ => throw new ArgumentOutOfRangeException(nameof(weaponData.WeaponType))
+                    };
+
+                    StatModifier[] modifiers = new StatModifier[weaponData.StatModifiers.Count];
+                    for (int i = 0; i < modifiers.Length; i++)
+                    {
+                        WeaponStatModifier modifier = weaponData.StatModifiers[i];
+                        modifiers[i] = new StatModifier
+                        {
+                            statType = modifier.StatType,
+                            modifierType = modifier.modifierType,
+                            value = modifier.value
+                        };
+                    }
+
+                    weaponStat.Apply(modifiers, state.level);
+                    break;
+                }
                 case DrillUpgradeDataSO drillData:
                     calculatedStat.Drill.Apply(drillData.StatModifiers, state.level);
                     break;
