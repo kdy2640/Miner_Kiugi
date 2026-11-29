@@ -99,7 +99,7 @@ public sealed class SkillResolver : MonoBehaviour
 
     public bool TryDropChest()
     {
-        if (hasRewardChest || UnityEngine.Random.value >= chestDropChance)
+        if (hasRewardChest || CurrencyBoostRemaining > 0f || UnityEngine.Random.value >= chestDropChance)
             return false;
 
         hasRewardChest = true;

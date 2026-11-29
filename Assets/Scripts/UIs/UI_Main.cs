@@ -11,6 +11,7 @@ public sealed class UI_Main : UI_Base
     private enum GameObjects { CurrencyBoostIndicator }
 
     private SkillResolver skills;
+    private Vector2 chestVelocity;
 
     protected override void OnInit()
     {
@@ -34,7 +35,7 @@ public sealed class UI_Main : UI_Base
 
     private void Update()
     {
-        Refresh();
+        Refresh(Time.deltaTime);
     }
 
     private void OnClickGameplay()
@@ -49,10 +50,10 @@ public sealed class UI_Main : UI_Base
         Refresh();
     }
 
-    private void Refresh()
+    private void Refresh(float deltaTime = 0f)
     {
         GetTextMeshPro((int)Texts.CurrentManaText).text = $"{Mathf.FloorToInt(skills.CurrentMana)}/{skills.MaxMana:0}";
-        GetButton((int)Buttons.RewardChestButton).gameObject.SetActive(skills.HasRewardChest);
+        UpdateRewardChest(deltaTime);
         float currencyBoostRemaining = skills.CurrencyBoostRemaining;
         GetGameObject((int)GameObjects.CurrencyBoostIndicator).SetActive(currencyBoostRemaining > 0f);
         int seconds = Mathf.CeilToInt(currencyBoostRemaining);
@@ -84,6 +85,53 @@ public sealed class UI_Main : UI_Base
                 : !enoughMana ? "마나 부족"
                 : "사용 가능";
         }
+    }
+
+    private void UpdateRewardChest(float deltaTime)
+    {
+        RectTransform chest = (RectTransform)GetButton((int)Buttons.RewardChestButton).transform;
+        if (!skills.HasRewardChest)
+        {
+            chest.gameObject.SetActive(false);
+            return;
+        }
+
+        Bounds area = RectTransformUtility.CalculateRelativeRectTransformBounds(
+            transform, GetButton((int)Buttons.GameplayClickArea).transform);
+        const float padding = 20f;
+        Vector2 min = new Vector2(
+            area.min.x + chest.rect.width * chest.pivot.x + padding,
+            area.min.y + chest.rect.height * chest.pivot.y + padding);
+        Vector2 max = new Vector2(
+            area.max.x - chest.rect.width * (1f - chest.pivot.x) - padding,
+            area.max.y - chest.rect.height * (1f - chest.pivot.y) - padding);
+        Vector3 position = chest.localPosition;
+
+        if (!chest.gameObject.activeSelf)
+        {
+            position.x = Random.Range(min.x, max.x);
+            position.y = Random.Range(min.y, max.y);
+            float angle = Random.Range(0f, Mathf.PI * 2f);
+            chestVelocity = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 45f;
+        }
+        else
+        {
+            position.x += chestVelocity.x * deltaTime;
+            position.y += chestVelocity.y * deltaTime;
+            if (position.x < min.x || position.x > max.x)
+            {
+                position.x = Mathf.Clamp(position.x, min.x, max.x);
+                chestVelocity.x = -chestVelocity.x;
+            }
+            if (position.y < min.y || position.y > max.y)
+            {
+                position.y = Mathf.Clamp(position.y, min.y, max.y);
+                chestVelocity.y = -chestVelocity.y;
+            }
+        }
+
+        chest.localPosition = position;
+        chest.gameObject.SetActive(true);
     }
 
     protected override IEnumerator OnShow()
