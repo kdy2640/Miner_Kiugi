@@ -1,32 +1,35 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
-[Serializable]
-public sealed class DrillStat
+public enum DrillStatType
 {
-    [SerializeField] private float attackDamage = 1f;
-    [SerializeField] private float attackSpeed = 1f;
+    AttackDamage = 0,
+    AttackSpeed = 1,
+    AttackRange = 2,
+    PenetrationCount = 3
+}
 
-    public float AttackDamage => attackDamage;
-    public float AttackSpeed => attackSpeed;
-    public float AttackInterval => 1f / AttackSpeed;
+[Serializable]
+public sealed class DrillStat : WeaponStat
+{
+    [SerializeField, Tooltip("최초 타격 이후 추가로 관통할 수 있는 대상 수")]
+    private int penetrationCount = 0;
 
-    internal void Apply(IReadOnlyList<StatModifier> modifiers, int level)
+    public override WeaponType WeaponType => WeaponType.Drill;
+    public int PenetrationCount => penetrationCount;
+
+    protected override void ApplyModifier(StatModifier modifier, int level)
     {
-        foreach (StatModifier modifier in modifiers)
+        switch (modifier.statType)
         {
-            switch (modifier.statType)
-            {
-                case StatType.AttackDamage:
-                    attackDamage = StatCalculator.ApplyModifier(attackDamage, modifier, level);
-                    break;
-                case StatType.AttackSpeed:
-                    attackSpeed = StatCalculator.ApplyModifier(attackSpeed, modifier, level);
-                    break;
-                default:
-                    throw new ArgumentOutOfRangeException(nameof(modifier.statType));
-            }
+            case StatType.PenetrationCount:
+                if (modifier.modifierType != ModifierType.Add || modifier.value != (int)modifier.value)
+                    throw new ArgumentException("관통 횟수에는 정수 가산 보정만 적용할 수 있습니다.", nameof(modifier));
+                penetrationCount += (int)modifier.value * level;
+                break;
+            default:
+                base.ApplyModifier(modifier, level);
+                break;
         }
     }
 }

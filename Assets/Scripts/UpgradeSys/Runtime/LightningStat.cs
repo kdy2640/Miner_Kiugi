@@ -1,32 +1,34 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
-[Serializable]
-public sealed class LightningStat
+public enum LightningStatType
 {
-    [SerializeField] private float attackDamage = 1f;
-    [SerializeField] private float attackSpeed = 1f;
+    AttackDamage = 0,
+    AttackSpeed = 1,
+    AttackRange = 2,
+    BranchCount = 4
+}
 
-    public float AttackDamage => attackDamage;
-    public float AttackSpeed => attackSpeed;
-    public float AttackInterval => 1f / AttackSpeed;
+[Serializable]
+public sealed class LightningStat : WeaponStat
+{
+    [SerializeField] private int branchCount = 0;
 
-    internal void Apply(IReadOnlyList<StatModifier> modifiers, int level)
+    public override WeaponType WeaponType => WeaponType.Lightning;
+    public int BranchCount => branchCount;
+
+    protected override void ApplyModifier(StatModifier modifier, int level)
     {
-        foreach (StatModifier modifier in modifiers)
+        switch (modifier.statType)
         {
-            switch (modifier.statType)
-            {
-                case StatType.AttackDamage:
-                    attackDamage = StatCalculator.ApplyModifier(attackDamage, modifier, level);
-                    break;
-                case StatType.AttackSpeed:
-                    attackSpeed = StatCalculator.ApplyModifier(attackSpeed, modifier, level);
-                    break;
-                default:
-                    throw new ArgumentOutOfRangeException(nameof(modifier.statType));
-            }
+            case StatType.BranchCount:
+                if (modifier.modifierType != ModifierType.Add || modifier.value != (int)modifier.value)
+                    throw new ArgumentException("분기 횟수에는 정수 가산 보정만 적용할 수 있습니다.", nameof(modifier));
+                branchCount += (int)modifier.value * level;
+                break;
+            default:
+                base.ApplyModifier(modifier, level);
+                break;
         }
     }
 }
