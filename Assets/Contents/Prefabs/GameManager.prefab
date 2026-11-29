@@ -638,14 +638,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d32f9bbbc2b14924db8d06e9fa7cec92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeManager
+  startingUpgrade: {fileID: 11400000, guid: b8308dfc08d26ec4da2353fe7d58625b, type: 2}
   upgradeStates: []
   runtimeStat:
     drill:
       attackDamage: 1
       attackSpeed: 1
+      attackRange: 1
+      penetrationCount: 0
     lightning:
       attackDamage: 1
       attackSpeed: 1
+      attackRange: 1
+      branchCount: 0
     missile:
       attackDamage: 1
       attackSpeed: 1
+      attackRange: 1
+      explosionRadius: 1

@@ -13,6 +13,7 @@ public enum UpgradeAvailability
 
 public sealed class UpgradeManager : MonoBehaviour
 {
+    [SerializeField] private UpgradeDataSO startingUpgrade;
     [SerializeField] private List<UpgradeState> upgradeStates = new();
     [SerializeField] private RuntimeStat runtimeStat = new();
 
@@ -163,6 +164,8 @@ public sealed class UpgradeManager : MonoBehaviour
             }
         }
 
+        UpgradeState startingState = GetState(startingUpgrade);
+        startingState.level = Mathf.Max(1, startingState.level);
         RefreshRuntimeData();
         onUpgradeChanged?.Invoke();
     }
@@ -175,6 +178,8 @@ public sealed class UpgradeManager : MonoBehaviour
                 state.level = 0;
         }
 
+        UpgradeState startingState = GetState(startingUpgrade);
+        startingState.level = Mathf.Max(1, startingState.level);
         RefreshRuntimeData();
         onUpgradeChanged?.Invoke();
     }
@@ -183,6 +188,7 @@ public sealed class UpgradeManager : MonoBehaviour
     {
         upgradeStates.Clear();
         upgradeStateMap.Clear();
+        GetState(startingUpgrade).level = 1;
         RefreshRuntimeData();
         onUpgradeChanged?.Invoke();
     }
