@@ -22,6 +22,8 @@ public sealed class UI_Navigation : UI_Base
         {
             normalColors[i] = GetButton(i).colors;
             normalPositions[i] = ((RectTransform)GetButton(i).transform).anchoredPosition;
+            GetButton(i).onClick.AddListener(
+                () => GameManager.Instance.Utility.Audio.PlaySFX(SFXType.Global_ButtonClick));
         }
 
         GetButton((int)Buttons.ShopButton).interactable = false;

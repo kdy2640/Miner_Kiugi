@@ -46,7 +46,8 @@ public sealed class UI_Main : UI_Base
 
     private void OnClickRewardChest()
     {
-        skills.TryOpenChest();
+        if (skills.TryOpenChest())
+            GameManager.Instance.Utility.Audio.PlaySFX(SFXType.Global_Confirm);
         Refresh();
     }
 

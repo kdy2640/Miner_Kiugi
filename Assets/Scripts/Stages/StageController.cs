@@ -109,11 +109,13 @@ public sealed class StageController : MonoBehaviour
         int aliveCount = spawner.GetAliveCount();
         if (remainingTime <= 0f)
         {
+            GameManager.Instance.Utility.Audio.PlaySFX(SFXType.Return_Blocked);
             StartStage(currentStage);
             return;
         }
         if (aliveCount == 0)
         {
+            GameManager.Instance.Utility.Audio.PlaySFX(SFXType.Player_Land);
             StartStage(currentStage + 1);
             return;
         }
