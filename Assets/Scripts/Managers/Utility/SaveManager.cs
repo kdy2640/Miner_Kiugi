@@ -7,6 +7,8 @@ public class SaveManager : MonoBehaviour
 
     private bool loadedSuccessfully;
 
+    public bool IsLoaded => loadedSuccessfully;
+
     private string SavePath => Path.Combine(Application.persistentDataPath, saveFileName);
 
     private void Start()
@@ -93,10 +95,19 @@ public class SaveManager : MonoBehaviour
 
     public void ResetSave()
     {
+        GameManager.Instance.PlayerData.lastStage = 1;
+        GameManager.Instance.PlayerData.rebirthCount = 0;
         GameManager.Instance.Upgrade.ResetUpgradeSaveData();
         GameManager.Instance.StockManager.ResetStockSaveData();
         DeleteSave();
         loadedSuccessfully = true;
+    }
+
+    public void ResetForRebirth()
+    {
+        GameManager.Instance.PlayerData.lastStage = 1;
+        GameManager.Instance.PlayerData.rebirthCount++;
+        GameManager.Instance.Upgrade.ResetForRebirth();
     }
 
     public bool HasSave()
@@ -108,6 +119,11 @@ public class SaveManager : MonoBehaviour
     {
         return new GameSaveData
         {
+            player = new PlayerSaveData
+            {
+                lastStage = GameManager.Instance.PlayerData.lastStage,
+                rebirthCount = GameManager.Instance.PlayerData.rebirthCount
+            },
             stock = GameManager.Instance.StockManager.CreateStockSaveData(),
             upgrades = GameManager.Instance.Upgrade.CreateUpgradeSaveData()
         };
@@ -115,6 +131,10 @@ public class SaveManager : MonoBehaviour
 
     private void ApplySaveData(GameSaveData saveData)
     {
+        // player 항목이 없는 기존 저장 파일은 첫 스테이지부터 시작한다.
+        PlayerSaveData player = saveData.player ?? new PlayerSaveData();
+        GameManager.Instance.PlayerData.lastStage = Mathf.Max(1, player.lastStage);
+        GameManager.Instance.PlayerData.rebirthCount = player.rebirthCount;
         GameManager.Instance.Upgrade.LoadUpgradeSaveData(saveData.upgrades);
         GameManager.Instance.StockManager.LoadStockSaveData(saveData.stock);
     }

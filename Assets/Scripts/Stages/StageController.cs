@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -18,16 +19,17 @@ public sealed class StageController : MonoBehaviour
         spawner.Init(this);
     }
 
-
-    private void Start()
+    private IEnumerator Start()
     {
-        StartStage(1);
+        yield return new WaitUntil(() => GameManager.Instance.Utility.Save.IsLoaded);
+        StartStage(GameManager.Instance.PlayerData.lastStage);
     }
 
     public void StartStage(int stage)
     {
         EndStage();
         currentStage = stage;
+        GameManager.Instance.PlayerData.lastStage = stage;
 
         int hp = Mathf.CeilToInt(baseHP + stage / 5f);
         int count = Mathf.CeilToInt((baseCount + stage) * 1.2f);

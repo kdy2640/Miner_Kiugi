@@ -5,6 +5,7 @@ public sealed class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
+    public PlayerSaveData PlayerData { get; } = new();
     public StockManager StockManager { get; private set; }
     public UpgradeManager Upgrade { get; private set; }
     public UtilityManager Utility { get; private set; }
