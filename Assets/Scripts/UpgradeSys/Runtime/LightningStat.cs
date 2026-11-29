@@ -12,7 +12,7 @@ public enum LightningStatType
 [Serializable]
 public sealed class LightningStat : WeaponStat
 {
-    [SerializeField] private int branchCount = 0;
+    [SerializeField] private int branchCount = 1;
 
     public override WeaponType WeaponType => WeaponType.Lightning;
     public int BranchCount => branchCount;

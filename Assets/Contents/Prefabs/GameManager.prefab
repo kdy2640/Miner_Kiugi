@@ -650,9 +650,17 @@ MonoBehaviour:
       attackDamage: 1
       attackSpeed: 1
       attackRange: 1
-      branchCount: 0
+      branchCount: 1
     missile:
       attackDamage: 1
       attackSpeed: 1
       attackRange: 1
       explosionRadius: 1
+    damageBoost:
+      multiplier: 1
+      cooldown: 0
+      duration: 0
+    attackSpeedBoost:
+      multiplier: 1
+      cooldown: 0
+      duration: 0

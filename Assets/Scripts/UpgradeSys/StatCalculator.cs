@@ -15,6 +15,18 @@ public sealed class StatCalculator
 
             switch (state.data)
             {
+                case SkillUpgradeDataSO skillData:
+                {
+                    SkillStat skillStat = skillData.SkillType switch
+                    {
+                        SkillType.DamageBoost => calculatedStat.DamageBoost,
+                        SkillType.AttackSpeedBoost => calculatedStat.AttackSpeedBoost,
+                        _ => throw new ArgumentOutOfRangeException(nameof(skillData.SkillType))
+                    };
+
+                    skillStat.Apply(skillData, state.level);
+                    break;
+                }
                 case WeaponUpgradeDataSO weaponData:
                 {
                     WeaponStat weaponStat = weaponData.WeaponType switch
