@@ -93,6 +93,7 @@ public class SaveManager : MonoBehaviour
             if (File.Exists(path)) File.Delete(path);
     }
 
+    [ContextMenu("세이브 초기화")]
     public void ResetSave()
     {
         GameManager.Instance.PlayerData.lastStage = 1;
