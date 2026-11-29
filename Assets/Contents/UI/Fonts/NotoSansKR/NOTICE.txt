@@ -1,0 +1,8 @@
+Noto Sans KR Bold
+Source: https://github.com/notofonts/noto-cjk
+Commit: f8d157532fbfaeda587e826d4cd5b21a49186f7c
+Original file: Sans/SubsetOTF/KR/NotoSansKR-Bold.otf
+License: SIL Open Font License 1.1; see LICENSE.txt.
+
+The OTF is unmodified. The accompanying TMP SDF asset is generated from it.
+One bold Korean font is included; other weights and CJK language variants are not bundled.

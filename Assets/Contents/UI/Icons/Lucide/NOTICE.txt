@@ -1,0 +1,22 @@
+Lucide icons
+Source: https://github.com/lucide-icons/lucide
+Commit: 44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975
+License: ISC; applicable Feather-derived icons are covered by MIT.
+The complete upstream copyright and permission notices are in LICENSE.txt.
+
+SVG/ contains the unmodified upstream icon files.
+Sprites/ contains 256x256 transparent PNG renderings with white strokes for Unity Image tinting.
+No icon package, renderer, or third-party runtime code is required by the project.
+
+Included icons and intended uses:
+coins: gold currency
+gem: diamond currency
+drill: drill weapon
+zap: lightning weapon / energy
+rocket: missile weapon
+lock-keyhole: locked slot
+plus: empty slot / add
+store: shop
+settings: settings
+rotate-ccw: reincarnation
+hard-hat: miner
