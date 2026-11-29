@@ -1,9 +1,89 @@
 using System.Collections;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 public sealed class UI_Main : UI_Base
 {
+    private enum Buttons { DamageBoostButton, AttackSpeedBoostButton, GameplayClickArea, RewardChestButton }
+    private enum Texts { DamageBoostStatusText, AttackSpeedBoostStatusText, CurrentManaText, ClickBoostMultiplierText, CurrencyBoostTimeText }
+    private enum Images { ClickBoostDurationLine }
+    private enum GameObjects { CurrencyBoostIndicator }
+
+    private SkillResolver skills;
+
     protected override void OnInit()
     {
+        Bind<Button>(typeof(Buttons));
+        Bind<TextMeshProUGUI>(typeof(Texts));
+        Bind<Image>(typeof(Images));
+        Bind<GameObject>(typeof(GameObjects));
+        GetButton((int)Buttons.DamageBoostButton).onClick.AddListener(
+            () => skills.TryResolve(SkillType.DamageBoost));
+        GetButton((int)Buttons.AttackSpeedBoostButton).onClick.AddListener(
+            () => skills.TryResolve(SkillType.AttackSpeedBoost));
+        GetButton((int)Buttons.GameplayClickArea).onClick.AddListener(OnClickGameplay);
+        GetButton((int)Buttons.RewardChestButton).onClick.AddListener(OnClickRewardChest);
+    }
+
+    private void Start()
+    {
+        skills = FindFirstObjectByType<SkillResolver>();
+        Refresh();
+    }
+
+    private void Update()
+    {
+        Refresh();
+    }
+
+    private void OnClickGameplay()
+    {
+        skills.RegisterClickBoost();
+        Refresh();
+    }
+
+    private void OnClickRewardChest()
+    {
+        skills.TryOpenChest();
+        Refresh();
+    }
+
+    private void Refresh()
+    {
+        GetTextMeshPro((int)Texts.CurrentManaText).text = $"{Mathf.FloorToInt(skills.CurrentMana)}/{skills.MaxMana:0}";
+        GetButton((int)Buttons.RewardChestButton).gameObject.SetActive(skills.HasRewardChest);
+        float currencyBoostRemaining = skills.CurrencyBoostRemaining;
+        GetGameObject((int)GameObjects.CurrencyBoostIndicator).SetActive(currencyBoostRemaining > 0f);
+        int seconds = Mathf.CeilToInt(currencyBoostRemaining);
+        GetTextMeshPro((int)Texts.CurrencyBoostTimeText).text = $"돈 x3\n{seconds / 60:00}:{seconds % 60:00}";
+        float remainingRatio = skills.ClickBoostRemainingRatio;
+        TextMeshProUGUI multiplierText = GetTextMeshPro((int)Texts.ClickBoostMultiplierText);
+        multiplierText.gameObject.SetActive(remainingRatio > 0f);
+        multiplierText.text = $"x{skills.ClickBoostMultiplier:0.00}";
+        Image durationLine = GetImage((int)Images.ClickBoostDurationLine);
+        durationLine.gameObject.SetActive(remainingRatio > 0f);
+        durationLine.rectTransform.anchorMax = new Vector2(remainingRatio, 1f);
+        for (int i = 0; i < 2; i++)
+        {
+            SkillType type = (SkillType)i;
+            bool unlocked = skills.IsUnlocked(type);
+            bool active = skills.IsActive(type);
+            float cooldown = skills.GetRemainingCooldown(type);
+            Button button = GetButton(i);
+            bool enoughMana = skills.CurrentMana >= skills.ManaCost;
+            button.interactable = unlocked && !active && cooldown <= 0f && enoughMana;
+            ColorBlock colors = button.colors;
+            colors.disabledColor = active
+                ? new Color32(73, 138, 177, 255)
+                : new Color32(63, 76, 88, 255);
+            button.colors = colors;
+            GetTextMeshPro(i).text = !unlocked ? "미해금"
+                : active ? $"사용 중\n{Mathf.CeilToInt(skills.GetRemainingDuration(type))}초"
+                : cooldown > 0f ? $"대기\n{Mathf.CeilToInt(cooldown)}초"
+                : !enoughMana ? "마나 부족"
+                : "사용 가능";
+        }
     }
 
     protected override IEnumerator OnShow()
