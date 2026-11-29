@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6645c50e7169abf489567f4e1db1f3dd, type: 3}
+  m_Name: DrillGeneralUpgrade
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponUpgradeDataSO
+  id: drill_general
+  displayName: "\uB4DC\uB9B4 \uC77C\uBC18 \uAC15\uD654"
+  displayIcon: {fileID: 0}
+  keepOnRebirth: 0
+  levelCosts:
+  - currencyPrice: 20
+    diamondPrice: 0
+  - currencyPrice: 40
+    diamondPrice: 0
+  - currencyPrice: 60
+    diamondPrice: 0
+  - currencyPrice: 80
+    diamondPrice: 0
+  - currencyPrice: 100
+    diamondPrice: 0
+  - currencyPrice: 120
+    diamondPrice: 0
+  - currencyPrice: 140
+    diamondPrice: 0
+  - currencyPrice: 160
+    diamondPrice: 0
+  - currencyPrice: 180
+    diamondPrice: 0
+  - currencyPrice: 200
+    diamondPrice: 0
+  - currencyPrice: 220
+    diamondPrice: 0
+  - currencyPrice: 240
+    diamondPrice: 0
+  - currencyPrice: 260
+    diamondPrice: 0
+  - currencyPrice: 280
+    diamondPrice: 0
+  - currencyPrice: 300
+    diamondPrice: 0
+  - currencyPrice: 320
+    diamondPrice: 0
+  - currencyPrice: 340
+    diamondPrice: 0
+  - currencyPrice: 360
+    diamondPrice: 0
+  - currencyPrice: 380
+    diamondPrice: 0
+  - currencyPrice: 400
+    diamondPrice: 0
+  - currencyPrice: 420
+    diamondPrice: 0
+  - currencyPrice: 440
+    diamondPrice: 0
+  - currencyPrice: 460
+    diamondPrice: 0
+  - currencyPrice: 480
+    diamondPrice: 0
+  - currencyPrice: 500
+    diamondPrice: 0
+  - currencyPrice: 520
+    diamondPrice: 0
+  - currencyPrice: 540
+    diamondPrice: 0
+  - currencyPrice: 560
+    diamondPrice: 0
+  - currencyPrice: 580
+    diamondPrice: 0
+  - currencyPrice: 600
+    diamondPrice: 0
+  weaponType: 0
+  statModifiers:
+  - rid: 5574552097564917898
+  - rid: 5574552097564917899
+  - rid: 5574552097564917900
+  references:
+    version: 2
+    RefIds:
+    - rid: 5574552097564917898
+      type: {class: DrillStatModifier, ns: , asm: Assembly-CSharp}
+      data:
+        modifierType: 0
+        value: 1
+        statType: 0
+    - rid: 5574552097564917899
+      type: {class: DrillStatModifier, ns: , asm: Assembly-CSharp}
+      data:
+        modifierType: 0
+        value: 0.05
+        statType: 1
+    - rid: 5574552097564917900
+      type: {class: DrillStatModifier, ns: , asm: Assembly-CSharp}
+      data:
+        modifierType: 0
+        value: 0.02
+        statType: 2

@@ -20,12 +20,14 @@ public abstract class UpgradeDataSO : ScriptableObject
     [SerializeField] private string id;
     [SerializeField] private string displayName;
     [SerializeField] private Sprite displayIcon;
+    [SerializeField] private bool keepOnRebirth;
 
     [SerializeField] private List<UpgradeLevelCost> levelCosts = new();
 
     public string Id => id;
     public string DisplayName => displayName;
     public Sprite DisplayIcon => displayIcon;
+    public bool KeepOnRebirth => keepOnRebirth;
     public int MaxLevel => levelCosts.Count;
 
     public UpgradeLevelCost GetLevelCost(int targetLevel) => levelCosts[targetLevel - 1];

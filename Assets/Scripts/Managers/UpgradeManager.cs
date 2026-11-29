@@ -167,6 +167,18 @@ public sealed class UpgradeManager : MonoBehaviour
         onUpgradeChanged?.Invoke();
     }
 
+    public void ResetForRebirth()
+    {
+        foreach (UpgradeState state in upgradeStates)
+        {
+            if (!state.data.KeepOnRebirth)
+                state.level = 0;
+        }
+
+        RefreshRuntimeData();
+        onUpgradeChanged?.Invoke();
+    }
+
     public void ResetUpgradeSaveData()
     {
         upgradeStates.Clear();
