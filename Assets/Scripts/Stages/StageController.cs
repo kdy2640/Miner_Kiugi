@@ -6,6 +6,9 @@ using UnityEngine;
 public sealed class StageController : MonoBehaviour
 {
     [SerializeField] private BlockSpawner spawner;
+    [SerializeField] private PlayerActor player;
+    [SerializeField] private Transform playerStartPoint;
+    [SerializeField] private CameraController cameraController;
     [SerializeField, Min(1)] private int baseHP = 10;
     [SerializeField, Min(1)] private int baseCount = 10;
     [SerializeField, Min(1)] private int columnCount = 5;
@@ -28,6 +31,8 @@ public sealed class StageController : MonoBehaviour
     public void StartStage(int stage)
     {
         EndStage();
+        player.ResetForStage(playerStartPoint.position);
+        cameraController.SnapToPlayer();
         currentStage = stage;
         GameManager.Instance.PlayerData.lastStage = stage;
 

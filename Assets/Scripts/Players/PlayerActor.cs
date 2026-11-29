@@ -19,4 +19,10 @@ public sealed class PlayerActor : MonoBehaviour
         attacker.Tick(mover.Target, transform.position, Time.time);
         mover.Tick(attacker.IsAttacking, Time.deltaTime);
     }
+
+    public void ResetForStage(Vector3 position)
+    {
+        attacker.CancelAttacks();
+        transform.position = position;
+    }
 }

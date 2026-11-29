@@ -16,6 +16,11 @@ public sealed class CameraController : MonoBehaviour
 
     private void Start()
     {
+        SnapToPlayer();
+    }
+
+    public void SnapToPlayer()
+    {
         transform.position = new Vector3(
             player.position.x,
             player.position.y - viewCamera.orthographicSize * 0.5f,
