@@ -6,6 +6,7 @@ using UnityEngine;
 public sealed class BlockPresenter : MonoBehaviour
 {
     [SerializeField] private Transform visualRoot;
+    [SerializeField] private CurrencyGainPopup currencyGainPopupPrefab;
     [SerializeField, Min(0f)] private float hitDuration = 0.18f;
     [SerializeField, Min(1f)] private float squashWidth = 1.12f;
     [SerializeField, Range(0f, 1f)] private float squashHeight = 0.85f;
@@ -33,9 +34,13 @@ public sealed class BlockPresenter : MonoBehaviour
         StartCoroutine(HitRoutine());
     }
 
-    public void PlayDeath(Action onCompleted)
+    public void PlayDeath(int rewardAmount, Action onCompleted)
     {
         StopAllCoroutines();
+        CurrencyGainPopup popup = Instantiate(currencyGainPopupPrefab,
+            transform.position + new Vector3(0f, 0.25f, -0.1f), Quaternion.identity);
+        popup.Play(rewardAmount);
+        GameManager.Instance.Utility.Audio.PlaySFX(SFXType.Mining_OreCollect);
         StartCoroutine(DeathRoutine(onCompleted));
     }
 

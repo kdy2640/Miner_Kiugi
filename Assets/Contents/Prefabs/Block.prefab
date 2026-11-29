@@ -152,6 +152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockPresenter
   visualRoot: {fileID: 3747562672431312009}
+  currencyGainPopupPrefab: {fileID: 1152052082270074400, guid: 039957609ef6a9548b452fe3797f74a3, type: 3}
   hitDuration: 0.18
   squashWidth: 1.12
   squashHeight: 0.85

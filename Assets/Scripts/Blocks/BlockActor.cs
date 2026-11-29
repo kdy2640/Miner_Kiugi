@@ -9,9 +9,15 @@ public sealed class BlockActor : Poolable
     [SerializeField] private BlockPresenter presenter;
 
     private bool isDying;
+    private SkillResolver skills;
 
     public float CurrentHp => hpHandler.CurrentHp;
     public int SpawnVersion { get; private set; }
+
+    private void Awake()
+    {
+        skills = FindFirstObjectByType<SkillResolver>();
+    }
 
     public override void Initialize(PoolArgs args)
     {
@@ -48,7 +54,10 @@ public sealed class BlockActor : Poolable
     private void OnDied()
     {
         isDying = true;
-        presenter.PlayDeath(RequestReturn);
+        int rewardAmount = 100 * skills.CurrencyMultiplier;
+        GameManager.Instance.StockManager.AddCurrency(rewardAmount);
+        skills.TryDropChest();
+        presenter.PlayDeath(rewardAmount, RequestReturn);
     }
 
     private void OnDestroy()
