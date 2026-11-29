@@ -1071,6 +1071,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameManager
       objectReference: {fileID: 0}
+    - target: {fileID: 8542628514050041646, guid: fdcdf462428ec8d46bda278faad1edd5, type: 3}
+      propertyPath: sfxMultiplier
+      value: 0.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

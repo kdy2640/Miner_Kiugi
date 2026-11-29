@@ -142,8 +142,13 @@ public class AudioManager : MonoBehaviour
     // AudioSource를 순환 관리하기 위한 Queue
     private Queue<AudioSource> sfxQueue;
 
-    [Header("BGM")]
-    [SerializeField, Range(0f, 1f)] private float bgmBaseVolume = 0.3f;
+    [Header("Audio Balance (Developer)")]
+    [SerializeField, Range(0f, 1f), InspectorName("BGM Multiplier")]
+    [Tooltip("사용자 BGM/마스터 볼륨과 별도로 적용하는 개발용 배율")]
+    private float bgmBaseVolume = 0.3f;
+    [SerializeField, Range(0f, 1f)]
+    [Tooltip("사용자 SFX/마스터 볼륨과 별도로 모든 효과음에 적용하는 개발용 배율")]
+    private float sfxMultiplier = 1f;
     [Header("SFX List")]
     [SerializeField] private SFXClipData[] sfxClips = System.Array.Empty<SFXClipData>();//인스펙터에서 등록할 효과음 데이터
 
@@ -398,7 +403,7 @@ public class AudioManager : MonoBehaviour
         AudioSource source = GetSFXSource();
         if (source == null) return;
 
-        float volume = data.volume * sfxVolume * masterVolume;
+        float volume = data.volume * sfxMultiplier * sfxVolume * masterVolume;
         // 현재 재생 중인 개수 증가
         if (!playingCounts.ContainsKey(type))
         {
@@ -437,7 +442,7 @@ public class AudioManager : MonoBehaviour
         AudioSource source = GetSFXSource();
         if (source == null) return;
         
-        float volume = data.volume * sfxVolume * masterVolume;
+        float volume = data.volume * sfxMultiplier * sfxVolume * masterVolume;
 
         float pitch = data.pitch;
         //재생직전 개수 증가
@@ -465,7 +470,7 @@ public class AudioManager : MonoBehaviour
         if (source == null) return;
 
         source.clip = data.clip;
-        source.volume = data.volume * sfxVolume * masterVolume;
+        source.volume = data.volume * sfxMultiplier * sfxVolume * masterVolume;
         source.pitch = data.pitch;
         source.loop = true;
         source.Play();
@@ -490,7 +495,7 @@ public class AudioManager : MonoBehaviour
         foreach (KeyValuePair<SFXType, AudioSource> pair in loopingSFXSources)
         {
             SFXClipData data = sfxDictionary[pair.Key];
-            pair.Value.volume = data.volume * sfxVolume * masterVolume;
+            pair.Value.volume = data.volume * sfxMultiplier * sfxVolume * masterVolume;
         }
     }
 
